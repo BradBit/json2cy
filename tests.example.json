@@ -1,0 +1,55 @@
+{
+  "suites": [
+    {
+      "name": "Website Health Check",
+      "tests": [
+        {
+          "name": "Startseite",
+          "steps": [
+            { "action": "visit", "url": "https://www.example.com/" },
+            { "action": "expectStatus", "code": 200 },
+            { "action": "exists", "selector": "h1" },
+            { "action": "containsText", "selector": "h1", "text": "Example Domain" }
+          ]
+        },
+        {
+          "name": "Zweite Seite",
+          "steps": [
+            { "action": "visit", "url": "https://www.example.com/page2" },
+            { "action": "expectStatus", "code": 200 },
+            { "action": "exists", "selector": "h1" }
+          ]
+        },
+        {
+          "name": "Dritte Seite",
+          "steps": [
+            { "action": "visit", "url": "https://www.example.com/page3" },
+            { "action": "expectStatus", "code": 200 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Anderer Shop",
+      "tests": [
+        {
+          "name": "Shop Startseite",
+          "steps": [
+            { "action": "visit", "url": "https://shop.example.com/" },
+            { "action": "expectStatus", "code": 200 },
+            { "action": "exists", "selector": ".product-list" }
+          ]
+        },
+        {
+          "name": "Produktseite",
+          "steps": [
+            { "action": "visit", "url": "https://shop.example.com/produkt/123" },
+            { "action": "expectStatus", "code": 200 },
+            { "action": "exists", "selector": ".product-detail" },
+            { "action": "containsText", "selector": ".price", "text": "€" }
+          ]
+        }
+      ]
+    }
+  ]
+}

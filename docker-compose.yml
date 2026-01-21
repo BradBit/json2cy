@@ -1,0 +1,18 @@
+services:
+  # PHP service for generating tests from JSON
+  generate:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: php generate-tests.php
+
+  # Cypress service for running tests
+  cypress:
+    image: cypress/included:13.6.0
+    working_dir: /e2e
+    volumes:
+      - .:/e2e
+    environment:
+      - CYPRESS_VIDEO=false
+    command: --headless

@@ -1,0 +1,13 @@
+{
+  "name": "cycreate-cypress-tests",
+  "version": "1.0.0",
+  "description": "Cypress test generator from JSON",
+  "scripts": {
+    "test:generate": "php generate-tests.php",
+    "test:run": "cypress run",
+    "test:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0"
+  }
+}
